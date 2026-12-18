@@ -1,8 +1,12 @@
-
 <?php
 // =====================================
 // THE NIQUE EFFECT - USER REGISTRATION
 // =====================================
+
+// Start the session only if it has not already started.
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Connect to the database.
 require_once 'includes/db.php';
@@ -33,15 +37,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ) {
         $error = "Please complete all required fields.";
 
-    // Check that the email address is valid.
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = "Please enter a valid email address.";
 
-    // Check the password length.
     } elseif (strlen($password) < 8) {
         $error = "Your password must contain at least 8 characters.";
 
-    // Make sure both passwords match.
     } elseif ($password !== $confirm_password) {
         $error = "Your passwords do not match.";
 
@@ -86,13 +87,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
 
         } catch (PDOException $e) {
+            error_log("Registration error: " . $e->getMessage());
             $error = "Something went wrong while creating your account. Please try again.";
         }
     }
 }
-?>
 
-<?php include 'includes/header.php'; ?>
+// Load the website header after session handling.
+include 'includes/header.php';
+?>
 
 <!-- CREATE ACCOUNT PAGE -->
 <section class="login-page">
@@ -226,3 +229,4 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </section>
 
 <?php include 'includes/footer.php'; ?>
+1

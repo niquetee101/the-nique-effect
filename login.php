@@ -1,11 +1,12 @@
-
 <?php
 // =====================================
 // THE NIQUE EFFECT - USER LOGIN
 // =====================================
 
-// Start the session so the website can remember logged-in users.
-session_start();
+// Start the session only if it has not already started.
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Connect to the database.
 require_once 'includes/db.php';
@@ -60,9 +61,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 }
-?>
 
-<?php include 'includes/header.php'; ?>
+// Load the website header after session handling.
+include 'includes/header.php';
+?>
 
 <!-- LOGIN PAGE -->
 <section class="login-page">

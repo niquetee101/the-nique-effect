@@ -1,18 +1,13 @@
-<?php
-// Start the session if it has not already started.
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>The Nique Effect | Hair Studio</title>
 
-    <!-- Connect the website stylesheet -->
-    <link rel="stylesheet" href="/the-nique-effect/css/style.css?v=2">
+    <!-- Load the website stylesheet from the deployed root folder -->
+    <link rel="stylesheet" href="/css/style.css?v=3">
 </head>
 
 <body>
@@ -36,15 +31,12 @@ if (session_status() === PHP_SESSION_NONE) {
             <a href="services.php">Services</a>
             <a href="gallery.php">Gallery</a>
             <a href="contact.php">Contact</a>
+
             <?php if (isset($_SESSION["user_id"])): ?>
-
-    <a href="logout.php" class="login-link">Logout</a>
-
-<?php else: ?>
-
-    <a href="login.php" class="login-link">Login</a>
-
-<?php endif; ?>
+                <a href="logout.php" class="login-link">Logout</a>
+            <?php else: ?>
+                <a href="login.php" class="login-link">Login</a>
+            <?php endif; ?>
         </nav>
 
     </header>

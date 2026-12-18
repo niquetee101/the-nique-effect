@@ -1,4 +1,3 @@
-
 </main>
 
 <!-- Back-to-top button: appears when visitors scroll down -->

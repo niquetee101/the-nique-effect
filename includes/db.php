@@ -1,4 +1,3 @@
-
 <?php
 // =====================================
 // THE NIQUE EFFECT - DATABASE CONNECTION
