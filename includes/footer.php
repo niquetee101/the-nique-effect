@@ -20,7 +20,7 @@
 </footer>
 
 <!-- JavaScript interactions -->
-<script src="/the-nique-effect/js/script.js?v=3"></script>
+<script src="/js/script.js?v=4"></script>
 
 </body>
 </html>
